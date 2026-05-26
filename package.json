@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "deploy": "ng build --base-href /Praktikum_Angular_Services_RxJS./ && npx angular-cli-ghpages --dir=dist/angular-services-praktikum/browser",
     "test": "ng test"
   },
   "private": true,
