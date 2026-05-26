@@ -1,0 +1,36 @@
+<div class="product-container">
+  <h2>Daftar Produk</h2>
+  <div class="summary">
+    <p>Total Produk: {{ products.length }}</p>
+    <p>Produk Tersedia: {{ availableProducts.length }}</p>
+    <p>Total Harga: Rp {{ totalPrice | number: '1.0-0' }}</p>
+  </div>
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Kategori</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>Rp {{ product.price | number: '1.0-0' }}</td>
+        <td>{{ product.category }}</td>
+        <td>
+          <span [class.in-stock]="product.inStock" [class.outstock]="!product.inStock">
+            {{ product.inStock ? 'Tersedia' : 'Habis' }}
+          </span>
+        </td>
+        <td>
+          <button (click)="deleteProduct(product.id)" class="btn-delete">Hapus</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,57 @@
+<div class="demo-container">
+  <h2>RxJS Observable Demo</h2>
+  <!-- BehaviorSubject Demo -->
+  <div class="demo-section">
+    <h3>BehaviorSubject Demo</h3>
+    <p>
+      Current Message: <strong>{{ currentMessage }}</strong>
+    </p>
+    <button (click)="sendMessage()" class="btn-primary">Send New Message</button>
+  </div>
+  <!-- Simple Observable -->
+  <div class="demo-section">
+    <h3>Simple Observable (of)</h3>
+    <button (click)="testSimpleObservable()" class="btn-primary">Test Simple Observable</button>
+    <p>Results: {{ simpleResults.join(', ') }}</p>
+  </div>
+  <!-- Array Observable -->
+  <div class="demo-section">
+    <h3>Array Observable (from)</h3>
+    <button (click)="testArrayObservable()" class="btn-primary">Test Array Observable</button>
+    <p>Results: {{ arrayResults.join(', ') }}</p>
+  </div>
+  <!-- Interval Observable -->
+  <div class="demo-section">
+    <h3>Interval Observable</h3>
+    <button (click)="testIntervalObservable()" class="btn-primary">Start Interval</button>
+    <p>
+      Current Value: <strong>{{ intervalValue }}</strong>
+    </p>
+  </div>
+  <!-- Operation Observable -->
+  <div class="demo-section">
+    <h3>Observable with Operators (filter + map)</h3>
+    <button (click)="testOperationObservable()" class="btn-primary">Test Operations</button>
+    <ul>
+      <li *ngFor="let result of operationResults">{{ result }}</li>
+    </ul>
+  </div>
+  <!-- Custom Observable -->
+  <div class="demo-section">
+    <h3>Custom Observable</h3>
+    <button (click)="testCustomObservable()" class="btn-primary">Test Custom Observable</button>
+    <ul>
+      <li *ngFor="let result of customResults">{{ result }}</li>
+    </ul>
+  </div>
+  <!-- Users Observable -->
+  <div class="demo-section">
+    <h3>Simulated API Call</h3>
+    <button (click)="loadUsers()" class="btn-primary" [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Load Users' }}
+    </button>
+    <ul *ngIf="users.length > 0">
+      <li *ngFor="let user of users">{{ user.name }} ({{ user.email }})</li>
+    </ul>
+  </div>
+</div>

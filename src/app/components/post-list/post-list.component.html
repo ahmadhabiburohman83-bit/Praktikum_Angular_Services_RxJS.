@@ -1,0 +1,46 @@
+<div class="post-container">
+  <h2>HTTP Service Demo - JSONPlaceholder API</h2>
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading posts...</p>
+  </div>
+  <!-- Error State -->
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadPosts()" class="btn-primary">Retry</button>
+  </div>
+  <!-- Create Post Form -->
+  <div class="create-form">
+    <h3>Create New Post</h3>
+    <div class="form-group">
+      <label>Title:</label>
+      <input type="text" [(ngModel)]="newPost.title" placeholder="Enter title" />
+    </div>
+    <div class="form-group">
+      <label>Body:</label>
+      <textarea [(ngModel)]="newPost.body" placeholder="Enter body" rows="4"></textarea>
+    </div>
+    <button (click)="createPost()" class="btn-success">Create Post</button>
+  </div>
+  <!-- Posts List -->
+  <div class="posts-grid">
+    <div class="post-card" *ngFor="let post of posts">
+      <h4>{{ post.title }}</h4>
+      <p>{{ post.body.substring(0, 100) }}...</p>
+      <div class="card-actions">
+        <button (click)="viewPost(post.id)" class="btn-primary">View</button>
+        <button (click)="deletePost(post.id)" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+  <!-- Post Detail Modal -->
+  <div class="modal" *ngIf="selectedPost">
+    <div class="modal-content">
+      <span class="close" (click)="closeDetail()">&times;</span>
+      <h3>{{ selectedPost.title }}</h3>
+      <p><strong>User ID:</strong> {{ selectedPost.userId }}</p>
+      <p><strong>Post ID:</strong> {{ selectedPost.id }}</p>
+      <p>{{ selectedPost.body }}</p>
+    </div>
+  </div>
+</div>
